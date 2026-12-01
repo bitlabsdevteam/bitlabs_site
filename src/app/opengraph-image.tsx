@@ -24,7 +24,7 @@ export default function Image() {
           fontSize: 26,
         }}
       >
-        <span>BITLABS</span>
+        <span>λ bitlabs</span>
         <span style={{ color: "#cebb8e" }}>
           TOKYO · AI RESEARCH & ENGINEERING
         </span>
