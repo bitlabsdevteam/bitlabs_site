@@ -25,6 +25,13 @@ const DEG = Math.PI / 180;
 const ROUND_START = 0.35;
 const ROUND_GAP = 0.62;
 const ROUND_LENGTH = 1.5;
+/**
+ * Seconds of free movement before the air dies down. Everything is at rest
+ * within five seconds, so the page needs no pause control (WCAG 2.2.2).
+ * After that, only the visitor's own pointer or scrolling stirs the cloth.
+ */
+const OPENING = 3;
+const STIR = 0.5;
 
 const cloth = /* glsl */ `
   uniform float uTime, uIndex, uLength, uAir;
@@ -134,10 +141,7 @@ const clamp = (n: number, low: number, high: number) =>
   Math.min(high, Math.max(low, n));
 const easeOut = (n: number) => 1 - Math.pow(1 - n, 3.2);
 
-export type ClothScene = {
-  setPaused: (paused: boolean) => void;
-  dispose: () => void;
-};
+export type ClothScene = { dispose: () => void };
 
 /**
  * Draws into `canvas`, lined up with `frame` (the box the still image fills).
@@ -245,6 +249,11 @@ export function startClothScene({
   let turnTarget = 0;
   let turn = 0;
   let lastPointer: { x: number; y: number; at: number } | null = null;
+  const stir = () => {
+    stirredAt = clock;
+    resting = false;
+    run();
+  };
   const onPointer = (event: PointerEvent) => {
     if (event.pointerType === "touch") return;
     const box = canvas.getBoundingClientRect();
@@ -267,13 +276,17 @@ export function startClothScene({
       }
     }
     lastPointer = { x, y, at: now };
+    stir();
   };
 
   let frameId = 0;
   let previous = 0;
-  let elapsed = 0;
+  let clock = 0; // seconds of running time
+  let elapsed = 0; // seconds of air, which slows to a stop
+  let pace = 1;
+  let stirredAt = OPENING - STIR;
+  let resting = false;
   let visible = true;
-  let paused = false;
   let ready = false;
   let sample = { frames: 0, seconds: 0 };
 
@@ -281,11 +294,11 @@ export function startClothScene({
     if (intro)
       dip.value.forEach((_, j) => {
         dip.value[j] = easeOut(
-          clamp((elapsed - ROUND_START - j * ROUND_GAP) / ROUND_LENGTH, 0, 1),
+          clamp((clock - ROUND_START - j * ROUND_GAP) / ROUND_LENGTH, 0, 1),
         );
       });
     // Everything starts flat and still, matching the image, then takes on air.
-    const settle = easeOut(clamp(elapsed / 3.5, 0, 1));
+    const settle = easeOut(clamp(clock / 3.5, 0, 1));
     time.value = elapsed;
     air.value = settle;
     row.rotation.y =
@@ -296,8 +309,14 @@ export function startClothScene({
     renderer.render(scene, camera);
   };
 
-  const step = (dt: number) => {
-    elapsed += dt;
+  const step = (real: number) => {
+    const dt = Math.min(real, 0.05);
+    clock += real;
+    const moving = clock - stirredAt < STIR;
+    pace +=
+      ((moving ? 1 : 0) - pace) * (1 - Math.exp(-dt * (moving ? 4 : 2.6)));
+    elapsed += dt * pace;
+    let motion = pace + Math.abs(turnTarget - turn);
     turn += (turnTarget - turn) * (1 - Math.exp(-dt * 2.2));
     for (const c of cloths) {
       const swing = c.uniforms.uSwing.value;
@@ -308,6 +327,13 @@ export function startClothScene({
       swing.x = clamp(swing.x + c.velocity.x * dt, -110, 110);
       swing.y = clamp(swing.y + c.velocity.y * dt, -260, 260);
       trail.lerp(swing, 1 - Math.exp(-dt * 5));
+      motion += (swing.length() + trail.length() + c.velocity.length()) / 100;
+    }
+    const inked = !intro || clock > ROUND_START + 4 * ROUND_GAP + ROUND_LENGTH;
+    // Hold this pose, and stop drawing, once nothing visible is changing.
+    if (!moving && inked && motion < 0.02) {
+      pace = 0;
+      resting = true;
     }
   };
 
@@ -315,11 +341,15 @@ export function startClothScene({
     frameId = requestAnimationFrame(tick);
     const real = previous ? (now - previous) / 1000 : 0;
     previous = now;
-    step(Math.min(real, 0.05));
+    step(Math.min(real, 0.25));
     draw();
     if (!ready) {
       ready = true;
       onReady();
+      return;
+    }
+    if (resting) {
+      run();
       return;
     }
     // Judge speed over two seconds: lower the resolution once, then give up.
@@ -338,7 +368,7 @@ export function startClothScene({
   };
 
   const run = () => {
-    const active = visible && !paused;
+    const active = visible && !resting;
     if (active && !frameId) {
       previous = 0;
       frameId = requestAnimationFrame(tick);
@@ -346,6 +376,7 @@ export function startClothScene({
       cancelAnimationFrame(frameId);
       frameId = 0;
     }
+    canvas.dataset.moving = String(active);
   };
 
   const resizer = new ResizeObserver(() => {
@@ -366,19 +397,17 @@ export function startClothScene({
   watcher.observe(canvas);
   canvas.addEventListener("webglcontextlost", onLost);
   window.addEventListener("pointermove", onPointer, { passive: true });
+  window.addEventListener("scroll", stir, { passive: true });
   run();
 
   return {
-    setPaused(next) {
-      paused = next;
-      run();
-    },
     dispose() {
       cancelAnimationFrame(frameId);
       resizer.disconnect();
       watcher.disconnect();
       canvas.removeEventListener("webglcontextlost", onLost);
       window.removeEventListener("pointermove", onPointer);
+      window.removeEventListener("scroll", stir);
       clothShape.dispose();
       shadowShape.dispose();
       row.children.forEach((child) =>

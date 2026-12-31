@@ -165,7 +165,7 @@ No shadows on interface elements; depth comes from tone and thin rules. The only
 - **Forms:** persistent labels, associated errors, polite announcements, and the hidden anti-spam field stay as they are.
 - **System diagram:** static HTML nodes and arrows, readable without motion.
 - **Motion:** one authored moment, the hero cloth. Everything else is a brief colour transition.
-- **Hero cloth:** a 3D scene (`hero-cloth-scene.ts`) that lines up with `cloth.webp` and fades in over it after the page has loaded. Ink climbs in rounds, one more for each cloth, then the fabric hangs in moving air and answers the pointer. It stops off screen and has a pause button. The still image remains for reduced motion, data saving, no WebGL, and slow devices, so change both together.
+- **Hero cloth:** a 3D scene (`hero-cloth-scene.ts`) that lines up with `cloth.webp` and fades in over it after the page has loaded. Ink climbs in rounds, one more for each cloth, then the fabric settles into a held 3D pose. Everything is at rest within five seconds, so no pause control is needed (WCAG 2.2.2); after that only the pointer or scrolling stirs it. Do not add movement that runs by itself. The still image remains for reduced motion, data saving, no WebGL, and slow devices, so change both together.
 
 ## Do's and Don'ts
 
