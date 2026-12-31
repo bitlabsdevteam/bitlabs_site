@@ -176,8 +176,7 @@ export const careerContent: Record<Language, CareerContent> = {
       "We're hiring across engineering and research. Both roles work closely together, so the lines blur by design.",
     focusLabel: "What you'll focus on",
     visaTitle: "Visa sponsorship is not currently offered",
-    visaBody:
-      "BitLabs does not currently sponsor work visas for any open role. Candidates must already have the legal right to work in Japan to be considered.",
+    visaBody: "Candidates must already have the right to work in Japan.",
     roles: [
       {
         title: "AI Engineer",
@@ -186,10 +185,9 @@ export const careerContent: Record<Language, CareerContent> = {
         summary:
           "Build and ship agentic systems, RAG pipelines, and inference stacks for clients.",
         focus: [
-          "Design and build agentic systems and RAG pipelines on modern frameworks",
-          "Build and operate high-throughput inference and serving infrastructure",
-          "Integrate AI systems securely into enterprise environments",
-          "Write evaluation harnesses that keep quality honest release after release",
+          "Design agents and RAG pipelines",
+          "Build and run fast, reliable inference infrastructure",
+          "Integrate AI securely into enterprise systems, with tests that keep quality steady",
         ],
       },
       {
@@ -197,13 +195,11 @@ export const careerContent: Record<Language, CareerContent> = {
         type: "Full-time / Contract",
         location: "Tokyo, Japan",
         summary:
-          "Push our model training and fine-tuning work forward, and turn promising ideas into systems we can ship.",
+          "Move our model research forward and turn promising ideas into working systems.",
         focus: [
           "Research world models and Joint Embedding Predictive Architectures (JEPA)",
-          "Pre-train and adapt LLMs and SLMs where model access, licensing, data, and compute permit",
-          "Research transformer architecture, training efficiency, and evaluation",
-          "Prototype ideas as PoCs and prove them before they reach production",
-          "Publish internal lab notes that inform what we build next",
+          "Train and adapt LLMs and SLMs, and study training efficiency and evaluation",
+          "Prototype ideas and prove them before they reach production",
         ],
       },
       {
@@ -211,12 +207,11 @@ export const careerContent: Record<Language, CareerContent> = {
         type: "Full-time / Contract",
         location: "Tokyo, Japan",
         summary:
-          "Work directly with client teams to take an AI system from first discovery call to a production rollout, and carry what you learn back into our products.",
+          "Work with client teams from the first conversation through to rollout.",
         focus: [
-          "Embed with client engineering and domain teams to scope the problem, design the system, and build it on site",
-          "Own deployments end to end: proof of concept, security review, rollout, and adoption in real workflows",
-          "Ship reusable pieces such as agents, tool integrations, and evaluation suites that clients can run themselves",
-          "Turn repeatable deployment patterns into documented playbooks and feed field findings to our research and engineering teams",
+          "Scope the problem and build the system on site with client engineers",
+          "Lead the proof of concept, security review, rollout, and adoption",
+          "Turn what works into reusable tools and playbooks",
         ],
       },
     ],
@@ -248,8 +243,7 @@ export const careerContent: Record<Language, CareerContent> = {
       "エンジニアリングと研究の両面で採用しています。両職種は密接に連携するため、境界はあえて明確にしていません。",
     focusLabel: "主な業務内容",
     visaTitle: "現在、ビザのスポンサーシップは提供していません",
-    visaBody:
-      "BitLabsは現在、いずれの募集職種についても就労ビザのスポンサーシップを行っておりません。日本で就労する法的資格をすでにお持ちの方のみ選考の対象となります。",
+    visaBody: "日本で就労できる資格をすでにお持ちの方が対象です。",
     roles: [
       {
         title: "AIエンジニア",
@@ -258,10 +252,9 @@ export const careerContent: Record<Language, CareerContent> = {
         summary:
           "クライアント向けに、エージェントシステム、RAGパイプライン、推論基盤を構築・提供します。",
         focus: [
-          "最新フレームワークによるエージェントシステム・RAGパイプラインの設計・構築",
-          "高スループット推論・配信基盤の構築と運用",
-          "AIシステムをエンタープライズ環境へ安全に統合",
-          "リリースのたびに品質を担保する評価ハーネスの構築",
+          "エージェントとRAGパイプラインの設計",
+          "高速で安定した推論基盤の構築と運用",
+          "企業システムへの安全な統合と、品質を保つテストの整備",
         ],
       },
       {
@@ -269,13 +262,11 @@ export const careerContent: Record<Language, CareerContent> = {
         type: "正社員・業務委託",
         location: "東京都",
         summary:
-          "モデルの学習・ファインチューニングに関する研究を前進させ、有望なアイデアを出荷できるシステムへ変える。",
+          "モデル研究を前進させ、有望なアイデアを実際に動くシステムにします。",
         focus: [
           "世界モデルとJEPA（Joint Embedding Predictive Architecture）の研究",
-          "アクセス権、ライセンス、データ、計算資源に応じたLLM・SLMの事前学習とファインチューニング",
-          "トランスフォーマー設計、学習効率、評価手法の研究",
-          "アイデアをPoCとして検証し、本番投入前に効果を確認",
-          "社内ラボノートを公開し、次に構築するものの指針とする",
+          "LLM・SLMの学習とファインチューニング、学習効率と評価手法の研究",
+          "アイデアを試作し、本番投入の前に効果を検証",
         ],
       },
       {
@@ -283,12 +274,11 @@ export const careerContent: Record<Language, CareerContent> = {
         type: "正社員・業務委託",
         location: "東京都",
         summary:
-          "クライアントチームと直接連携し、最初のヒアリングから本番導入までAIシステムを一貫して届け、得られた知見を自社プロダクトへ還元します。",
+          "最初のヒアリングから導入まで、クライアントのチームとともに進めます。",
         focus: [
-          "クライアントのエンジニア・業務チームに入り込み、課題の整理、システム設計、現場での構築を行う",
-          "PoC、セキュリティレビュー、展開、実業務への定着まで、導入を一貫して担当",
-          "クライアント自身で運用できるエージェント、ツール連携、評価スイートなどの再利用可能な部品を提供",
-          "繰り返し使える導入パターンをプレイブックとして文書化し、現場の知見を研究・開発チームへ共有",
+          "現場でクライアントのエンジニアと課題を整理し、システムを構築",
+          "概念実証、セキュリティ確認、展開、定着までを担当",
+          "うまくいった方法を、再利用できるツールや手順書に整理",
         ],
       },
     ],

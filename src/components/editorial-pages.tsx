@@ -387,8 +387,8 @@ export function ResearchPage({ locale }: { locale: Locale }) {
           </h2>
           <p>
             {ja
-              ? "現在公開しているのは、設計の考え方を示す説明用の資料です。実測による研究成果はまだ掲載していません。"
-              : "Our first public artifact explains a design approach. No empirical research findings are published here yet."}
+              ? "最初の公開例では、設計の考え方を説明しています。"
+              : "Our first public example explains a design approach."}
           </p>
         </div>
         <ResearchLink locale={locale} />
@@ -417,9 +417,6 @@ export function ResearchDetail({
       </Link>
       <PageHeading title={e.title} body={e.summary} />
       <div className="article-meta">
-        <span className="status-label">
-          {ja ? "説明用 · 合成データ" : "Illustration · Synthetic data"}
-        </span>
         <span>
           {entry.author} · <time dateTime={entry.date}>{entry.date}</time>
         </span>
@@ -433,9 +430,7 @@ export function ResearchDetail({
         </section>
         <section>
           <h2>
-            <Phrased>
-              {ja ? "構築したものと条件" : "What we built & the conditions"}
-            </Phrased>
+            <Phrased>{ja ? "作ったもの" : "What we built"}</Phrased>
           </h2>
           <p>{e.method}</p>
         </section>
@@ -445,9 +440,7 @@ export function ResearchDetail({
         <section>
           <h2>
             <Phrased>
-              {ja
-                ? "この例から読み取れること"
-                : "Observations from the example"}
+              {ja ? "この例から読み取れること" : "What it shows"}
             </Phrased>
           </h2>
           <ul>
@@ -458,21 +451,21 @@ export function ResearchDetail({
         </section>
         <section>
           <h2>
-            <Phrased>{ja ? "限界" : "Limitations"}</Phrased>
-          </h2>
-          <p>{e.limitations}</p>
-        </section>
-        <section>
-          <h2>
-            <Phrased>
-              {ja ? "業務への意味と評価" : "Business relevance & evaluation"}
-            </Phrased>
+            <Phrased>{ja ? "業務での意味" : "Why it matters"}</Phrased>
           </h2>
           <p>{e.relevance}</p>
         </section>
         <section>
           <h2>
-            <Phrased>{ja ? "公開資料" : "Inspect the artifact"}</Phrased>
+            <Phrased>
+              {ja ? "この例に含まれないもの" : "What it leaves out"}
+            </Phrased>
+          </h2>
+          <p>{e.limitations}</p>
+        </section>
+        <section>
+          <h2>
+            <Phrased>{ja ? "公開資料" : "See the data"}</Phrased>
           </h2>
           {e.artifacts.map((a) => (
             <a key={a.href} href={a.href} download className="text-link">
@@ -621,7 +614,7 @@ export function CareerPage({ locale }: { locale: Locale }) {
               : "Research and engineering in one team"}
           </Phrased>
         </h2>
-        <div className="research-tracks">
+        <div className="research-tracks role-list">
           {c.roles.map((role) => (
             <article key={role.title}>
               <span className="status-label">
@@ -653,8 +646,8 @@ export function CareerPage({ locale }: { locale: Locale }) {
           </h2>
           <p>
             {ja
-              ? "経歴、作ったもの、研究テーマ、関心のある職種をお知らせください。履歴書の添付は任意です。"
-              : "Share your background, what you have built or researched, and the role that interests you. A resume is optional."}
+              ? "職種を選び、ご自身についてお聞かせください。履歴書の添付は任意です。"
+              : "Choose a role and tell us about yourself. Attaching a CV is optional."}
           </p>
           <p className="research-invite">
             {ja

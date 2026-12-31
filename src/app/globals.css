@@ -885,6 +885,12 @@ dd {
   gap: 40px 60px;
   margin-top: 40px;
 }
+@media (min-width: 1001px) {
+  .role-list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+  }
+}
 .research-tracks article {
   border-top: 1px solid var(--line);
   padding-top: 25px;
