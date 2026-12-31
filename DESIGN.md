@@ -128,7 +128,7 @@ Black ink on white, and the same design inverted. The approved direction (option
 
 CSS custom properties in `src/app/globals.css` are normative. `:root` holds the light theme and `.dark` the dark theme; frontmatter names prefixed `dark-` are the `.dark` values of the same token.
 
-**Vermilion (`approval`)** echoes the red seal used for approval in Japan. Use it only where a person decides: "Human approval" in the system diagram and "A person decides" in the workflow demo. Never for links, buttons, or decoration. `tests/theme.spec.ts` checks this on the home page.
+**Vermilion (`approval`)** echoes the red seal used for approval in Japan. Use it only where a person decides: "Human approval" in the system diagram on the home page and "A person decides" in the workflow demo on its research page. Never for links, buttons, or decoration. `tests/theme.spec.ts` checks this.
 
 **Danger** is a separate functional red for form errors.
 
@@ -140,19 +140,19 @@ The site follows the visitor's device setting on first visit. The header toggle 
 
 ## Imagery
 
-Artwork lives in `public/images/ink` and is produced by `scripts/generate-artwork.py`. It is original and procedural. `cloth.webp` is transparent, so one file serves both themes. Each product has a plate named after its id, in steadily darker ink: a branching plan with one path kept, repeated work with one gate, a voice waveform, contour lines settling on a minimum, and a rack of loaded cells. New products need a new plate in the same style.
+Artwork lives in `public/images/ink` and is produced by `scripts/generate-artwork.py`. It is original and procedural. `cloth.webp` is transparent, so one file serves both themes. Each product has a plate named after its id, in steadily darker ink: a branching plan with one path kept, repeated work with one gate, a voice waveform, contour lines settling on a minimum, and a rack of loaded cells. Enterprise AI has no product of its own, so it uses a wide plate of one new piece keyed into an existing structure. New products need a new plate in the same style.
 
 Use real photographs for people and the office. Do not use stock or AI-generated people. The showreel component is kept but not mounted until the film is re-cut with the current logo and colours.
 
 ## Typography
 
-Headings are regular weight with balanced wrapping. Labels are 14px, medium weight, sentence case. Do not place small uppercase labels above headings. Monospace is for code and identifiers only. Japanese headings keep looser line heights (h1 1.35, h2 1.45) and their own sizes.
+Headings are regular weight with balanced wrapping. Labels are 14px, medium weight, sentence case. Do not place small uppercase labels above headings. Monospace is for code and identifiers only. Page headings go through `Phrased`, which keeps Japanese lines from breaking inside a word. Japanese headings keep looser line heights (h1 1.35, h2 1.45) and their own sizes.
 
 ## Layout
 
 The shell is capped at 1280px, with side space of 48px on desktop, 32px at 1100px, 20px at 700px, and 16px at 360px. Sections have 96px vertical padding, 56px on mobile.
 
-The hero text takes 44% of the shell beside the cloth, which runs to the viewport edge and stops following it on very wide screens. At 700px the cloth sits above the text. Products are five columns, becoming image-and-text rows at 900px. The system diagram is horizontal, stacking vertically at 900px.
+The hero text takes 44% of the shell beside the cloth, which runs to the viewport edge and stops following it on very wide screens. At 700px the cloth sits above the text. Products are five columns, becoming image-and-text rows at 900px. Services is one list: each service pairs a short description with its product plates, and the technical text sits in a closed "Technical details" block. The system diagram is horizontal, stacking vertically at 900px.
 
 ## Elevation and shape
 
@@ -174,6 +174,8 @@ No shadows on interface elements; depth comes from tone and thin rules. The only
 - Keep English and Japanese content equivalent and server rendered.
 
 ### Don't:
+- Don't explain the same idea twice on a page, or put more than one disclaimer beside an example.
+- Don't put engineering terms such as KV cache or QLoRA outside "Technical details".
 - Don't use vermilion for anything except a human decision.
 - Don't turn every section into a card grid.
 - Don't copy external brand assets, logos, copy, or proprietary visuals.

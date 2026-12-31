@@ -19,7 +19,7 @@ for (const locale of ["en", "ja"] as const) {
         name: locale === "en" ? "Explore our work" : "取り組みを見る",
       })
       .click();
-    await expect(page.locator("#demonstrations")).toBeInViewport();
+    await expect(page.locator("#capabilities")).toBeInViewport();
     await expect(page.locator("html")).toHaveAttribute("lang", locale);
   });
   test(`${locale} workflow supports approval and rejection without network actions`, async ({

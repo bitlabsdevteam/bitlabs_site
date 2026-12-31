@@ -43,7 +43,6 @@ type CareerContent = {
   rolesTitle: string;
   rolesBody: string;
   focusLabel: string;
-  visaShort: string;
   visaTitle: string;
   visaBody: string;
   roles: CareerRole[];
@@ -114,16 +113,17 @@ export const aboutContent: Record<Language, AboutContent> = {
     body: "We are a small team with deep model and infrastructure expertise. We help companies that need real AI built and shipped, not just advised.",
     profileLabel: "Corporate Information",
     profileTitle: "Company profile",
-    companyNameLabel: "Company Name",
+    companyNameLabel: "Company name",
     companyName: "Bit Labs株式会社",
     ceoLabel: "CEO",
     ceo: "David Bong",
-    establishedLabel: "Company Established Date",
+    establishedLabel: "Established",
     established: "April 3, 2024",
-    addressLabel: "Company Address",
-    address: "東京都渋谷区道玄坂一丁目10番8号渋谷道玄坂東急ビル2F-C",
-    capitalLabel: "Startup Capital",
-    capital: "300万円",
+    addressLabel: "Address",
+    address:
+      "2F-C, Shibuya Dogenzaka Tokyu Building, 1-10-8 Dogenzaka, Shibuya-ku, Tokyo",
+    capitalLabel: "Capital",
+    capital: "¥3,000,000",
     banksLabel: "Banking Partners",
     banks: [
       "Sumitomo Mitsui Banking Corporation (SMBC)",
@@ -175,7 +175,6 @@ export const careerContent: Record<Language, CareerContent> = {
     rolesBody:
       "We're hiring across engineering and research. Both roles work closely together, so the lines blur by design.",
     focusLabel: "What you'll focus on",
-    visaShort: "No visa sponsorship",
     visaTitle: "Visa sponsorship is not currently offered",
     visaBody:
       "BitLabs does not currently sponsor work visas for any open role. Candidates must already have the legal right to work in Japan to be considered.",
@@ -185,7 +184,7 @@ export const careerContent: Record<Language, CareerContent> = {
         type: "Full-time / Contract",
         location: "Tokyo, Japan",
         summary:
-          "Build and ship the agentic systems, RAG pipelines, and inference stacks our clients run in production.",
+          "Build and ship agentic systems, RAG pipelines, and inference stacks for clients.",
         focus: [
           "Design and build agentic systems and RAG pipelines on modern frameworks",
           "Build and operate high-throughput inference and serving infrastructure",
@@ -215,7 +214,7 @@ export const careerContent: Record<Language, CareerContent> = {
         focus: [
           "Embed with client engineering and domain teams to scope the problem, design the system, and build it on site",
           "Own deployments end to end: proof of concept, security review, rollout, and adoption in real workflows",
-          "Ship reusable pieces such as agents, tool integrations, and evaluation suites that clients run in production",
+          "Ship reusable pieces such as agents, tool integrations, and evaluation suites that clients can run themselves",
           "Turn repeatable deployment patterns into documented playbooks and feed field findings to our research and engineering teams",
         ],
       },
@@ -247,7 +246,6 @@ export const careerContent: Record<Language, CareerContent> = {
     rolesBody:
       "エンジニアリングと研究の両面で採用しています。両職種は密接に連携するため、境界はあえて明確にしていません。",
     focusLabel: "主な業務内容",
-    visaShort: "ビザスポンサーシップなし",
     visaTitle: "現在、ビザのスポンサーシップは提供していません",
     visaBody:
       "BitLabsは現在、いずれの募集職種についても就労ビザのスポンサーシップを行っておりません。日本で就労する法的資格をすでにお持ちの方のみ選考の対象となります。",
@@ -257,7 +255,7 @@ export const careerContent: Record<Language, CareerContent> = {
         type: "正社員・業務委託",
         location: "東京都",
         summary:
-          "クライアントが本番で運用するエージェントシステム、RAGパイプライン、推論基盤を構築・出荷します。",
+          "クライアント向けに、エージェントシステム、RAGパイプライン、推論基盤を構築・提供します。",
         focus: [
           "最新フレームワークによるエージェントシステム・RAGパイプラインの設計・構築",
           "高スループット推論・配信基盤の構築と運用",
@@ -270,9 +268,9 @@ export const careerContent: Record<Language, CareerContent> = {
         type: "正社員・業務委託",
         location: "東京都",
         summary:
-          "モデルの学習・微調整に関する研究を前進させ、有望なアイデアを出荷できるシステムへ変える。",
+          "モデルの学習・ファインチューニングに関する研究を前進させ、有望なアイデアを出荷できるシステムへ変える。",
         focus: [
-          "アクセス権、ライセンス、データ、計算資源に応じたLLM・SLMの事前学習と微調整",
+          "アクセス権、ライセンス、データ、計算資源に応じたLLM・SLMの事前学習とファインチューニング",
           "トランスフォーマー設計、学習効率、評価手法の研究",
           "アイデアをPoCとして検証し、本番投入前に効果を確認",
           "社内ラボノートを公開し、次に構築するものの指針とする",
@@ -287,7 +285,7 @@ export const careerContent: Record<Language, CareerContent> = {
         focus: [
           "クライアントのエンジニア・業務チームに入り込み、課題の整理、システム設計、現場での構築を行う",
           "PoC、セキュリティレビュー、展開、実業務への定着まで、導入を一貫して担当",
-          "クライアントが本番で運用するエージェント、ツール連携、評価スイートなどの再利用可能な部品を出荷",
+          "クライアント自身で運用できるエージェント、ツール連携、評価スイートなどの再利用可能な部品を提供",
           "繰り返し使える導入パターンをプレイブックとして文書化し、現場の知見を研究・開発チームへ共有",
         ],
       },
@@ -419,7 +417,7 @@ export const chatContent: Record<Language, ChatContent> = {
       "こんにちは、Adamです。モデル学習、推論、AIエージェント、本番導入など、BitLabsについてご相談ください。",
     quickReplies: [
       "BitLabsは何を作れますか？",
-      "モデルの学習や微調整は可能ですか？",
+      "モデルの学習やファインチューニングは可能ですか？",
       "業務向けのAIエージェントを検討しています",
     ],
     inputPlaceholder: "質問を入力してください...",

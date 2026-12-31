@@ -99,6 +99,15 @@ def gpu(d,W,H):
             f=((i*5+j*3)%7)/7
             for q in range(4):
                 if q/4<=f: yy=y+h-p-30-q*(h-2*p-40)/4; d.rectangle([x+p+26,yy-20,x+g-p-26,yy],fill=255)
+def fit(d,W,H): # one new piece keyed into an existing structure
+    n,m=10,6; g=W/n; h=H/m; p=15
+    def cell(i,j,w=1,k=1,fill=False):
+        box=[i*g+p,j*h+p,(i+w)*g-p,(j+k)*h-p]
+        d.rectangle(box,fill=255) if fill else d.rectangle(box,outline=255,width=10)
+    for i,j,w,k in [(0,0,3,2),(3,0,2,1),(5,0,2,2),(7,0,3,1),(3,1,2,2),(7,1,1,2),(8,1,2,2),(0,2,1,2),(1,2,2,1),
+                    (1,3,3,2),(7,3,3,1),(0,4,1,2),(7,4,1,2),(8,4,2,1),(1,5,2,1),(3,5,2,1),(5,5,2,1),(8,5,2,1)]: cell(i,j,w,k)
+    cell(5,2,2,1,True); cell(4,3,3,2,True)
+    d.rectangle([5*g+p,3*h-p-2,7*g-p,3*h+p+2],fill=255)
 hero()
 for name, draw, depth in [
     ("autonomous-agents", agent, .42),
@@ -108,3 +117,5 @@ for name, draw, depth in [
     ("gpu-inference", gpu, 1.36),
 ]:
     plate(name + ".webp", draw, depth)
+# Last, so the shared random sequence of the pieces above does not shift.
+plate("enterprise-ai.webp", fit, .74, 1200, 780)

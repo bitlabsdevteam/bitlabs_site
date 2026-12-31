@@ -6,16 +6,20 @@ const ids = [
   "p-llm-fine-tuning",
   "p-gpu-inference",
 ];
-for (const [prefix, heading] of [
-  ["", "What we build"],
-  ["/ja", "私たちが構築するもの"],
+for (const [prefix, details] of [
+  ["", "Technical details"],
+  ["/ja", "技術的な詳細"],
 ] as const) {
   test(`services page shows the five product kinds (${prefix || "en"})`, async ({
     page,
   }) => {
     await page.goto(`${prefix}/services`);
-    await expect(page.getByRole("heading", { name: heading })).toBeVisible();
     for (const id of ids) await expect(page.locator(`#${id}`)).toBeVisible();
+    // Technical text stays closed until asked for.
+    const agents = page.locator("#ai-agents");
+    await expect(agents.getByText("OpenClaw")).toBeHidden();
+    await agents.getByText(details, { exact: true }).click();
+    await expect(agents.getByText("OpenClaw")).toBeVisible();
     const overflow = await page.evaluate(
       () =>
         document.documentElement.scrollWidth -

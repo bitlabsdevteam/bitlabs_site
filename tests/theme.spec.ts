@@ -20,14 +20,19 @@ for (const scheme of ["light", "dark"] as const) {
   });
 }
 test("vermilion is reserved for the human decision", async ({ page }) => {
+  const used = () =>
+    page.evaluate(() =>
+      [...document.querySelectorAll("body *")]
+        .filter((el) => {
+          const s = getComputedStyle(el);
+          return [s.backgroundColor, s.color].includes("rgb(211, 52, 27)");
+        })
+        .map((el) => el.textContent),
+    );
   await page.goto("/");
-  const used = await page.evaluate(() =>
-    [...document.querySelectorAll("body *")]
-      .filter((el) => {
-        const s = getComputedStyle(el);
-        return [s.backgroundColor, s.color].includes("rgb(211, 52, 27)");
-      })
-      .map((el) => el.textContent),
-  );
-  expect(used).toEqual(["4", "Human approval"]);
+  expect(await used()).toEqual(["Human approval"]);
+  await page.goto("/research/bounded-agent-workflow");
+  expect(await used()).toEqual(["4"]);
+  await page.goto("/services");
+  expect(await used()).toEqual([]);
 });
