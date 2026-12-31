@@ -1,4 +1,5 @@
-import { IBM_Plex_Sans, Noto_Sans_JP } from "next/font/google";
+import { IBM_Plex_Sans, IBM_Plex_Sans_JP } from "next/font/google";
+import { ThemeProvider } from "next-themes";
 import { LanguageProvider } from "./language-provider";
 import { SiteHeader } from "./site-header";
 import { SiteFooter } from "./site-footer";
@@ -10,10 +11,10 @@ const plex = IBM_Plex_Sans({
   variable: "--font-plex",
   display: "swap",
 });
-const noto = Noto_Sans_JP({
+const plexJp = IBM_Plex_Sans_JP({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
-  variable: "--font-noto",
+  variable: "--font-plex-jp",
   display: "swap",
   preload: false,
 });
@@ -25,18 +26,24 @@ export function SiteLayout({
   locale: Locale;
 }) {
   return (
-    <html lang={locale} className={`dark ${plex.variable} ${noto.variable}`}>
+    <html
+      lang={locale}
+      className={`${plex.variable} ${plexJp.variable}`}
+      suppressHydrationWarning
+    >
       <body>
-        <LanguageProvider language={locale}>
-          <a className="skip-link" href="#main-content">
-            {locale === "en" ? "Skip to content" : "本文へ移動"}
-          </a>
-          <SiteHeader />
-          <main id="main-content" className="shell" tabIndex={-1}>
-            {children}
-          </main>
-          <SiteFooter locale={locale} />
-        </LanguageProvider>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          <LanguageProvider language={locale}>
+            <a className="skip-link" href="#main-content">
+              {locale === "en" ? "Skip to content" : "本文へ移動"}
+            </a>
+            <SiteHeader />
+            <main id="main-content" className="shell" tabIndex={-1}>
+              {children}
+            </main>
+            <SiteFooter locale={locale} />
+          </LanguageProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

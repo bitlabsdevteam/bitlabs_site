@@ -120,7 +120,7 @@ function LocalizedApplicationForm({ language }: { language: Language }) {
         <label className="grid gap-1.5 text-sm text-[color:var(--muted-ink)]">
           {copy.nameLabel}
           <input
-            className="field-control rounded-xl px-4 py-3 outline-none transition-colors"
+            className="field-control  px-4 py-3 outline-none transition-colors"
             type="text"
             autoComplete="name"
             {...register("name")}
@@ -143,7 +143,7 @@ function LocalizedApplicationForm({ language }: { language: Language }) {
         <label className="grid gap-1.5 text-sm text-[color:var(--muted-ink)]">
           {copy.emailLabel}
           <input
-            className="field-control rounded-xl px-4 py-3 outline-none transition-colors"
+            className="field-control  px-4 py-3 outline-none transition-colors"
             type="email"
             autoComplete="email"
             {...register("email")}
@@ -176,7 +176,7 @@ function LocalizedApplicationForm({ language }: { language: Language }) {
       <label className="grid gap-1.5 text-sm text-[color:var(--muted-ink)]">
         {copy.roleLabel}
         <select
-          className="field-control rounded-xl px-4 py-3 outline-none transition-colors"
+          className="field-control  px-4 py-3 outline-none transition-colors"
           defaultValue=""
           {...register("role")}
           aria-label={copy.roleLabel}
@@ -205,7 +205,7 @@ function LocalizedApplicationForm({ language }: { language: Language }) {
       <label className="grid gap-1.5 text-sm text-[color:var(--muted-ink)]">
         {copy.messageLabel}
         <textarea
-          className="field-control min-h-32 rounded-xl px-4 py-3 outline-none transition-colors"
+          className="field-control min-h-32  px-4 py-3 outline-none transition-colors"
           {...register("message")}
           aria-label={copy.messageLabel}
           aria-describedby={
@@ -228,7 +228,7 @@ function LocalizedApplicationForm({ language }: { language: Language }) {
         <input
           type="file"
           accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-          className="field-control rounded-xl px-4 py-3 outline-none transition-colors file:mr-3 file:rounded-lg file:border-0 file:bg-[color:var(--accent)] file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-[#090b0d]"
+          className="field-control  px-4 py-3 outline-none transition-colors file:mr-3 file:rounded-[3px] file:border-0 file:bg-[color:var(--action)] file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-[color:var(--action-ink)]"
           {...register("resume")}
           aria-label={copy.resumeLabel}
           aria-describedby={

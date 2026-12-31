@@ -6,7 +6,10 @@ test("static HTML includes Japanese copy, redirects, robots, sitemap, and access
   const japanese = await request.get("/ja/services");
   const html = await japanese.text();
   expect(html).toContain('lang="ja"');
-  expect(html).toContain("事業の要件に合わせたAIエンジニアリング。");
+  // Headings carry <wbr> hints between phrases, so compare the text alone.
+  expect(html.replace(/<[^>]*>/g, "")).toContain(
+    "事業の要件に合わせたAIエンジニアリング。",
+  );
   for (const prefix of ["", "/ja"]) {
     const response = await request.get(`${prefix}/expertises`, {
       maxRedirects: 0,
@@ -86,12 +89,10 @@ test("representative pages remain stable during loading", async ({
     const metrics = await page.evaluate(() => ({
       ...(window as unknown as { testMetrics: { cls: number; lcp: number } })
         .testMetrics,
-      resources: performance
-        .getEntriesByType("resource")
-        .map((e) => ({
-          name: e.name,
-          bytes: (e as PerformanceResourceTiming).transferSize,
-        })),
+      resources: performance.getEntriesByType("resource").map((e) => ({
+        name: e.name,
+        bytes: (e as PerformanceResourceTiming).transferSize,
+      })),
     }));
     expect(metrics.cls).toBeLessThan(0.1);
     expect(metrics.lcp).toBeLessThan(4000);

@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { BitLabsLogo } from "./bitlabs-logo";
 import { useLanguage } from "./language-provider";
+import { ThemeToggle } from "./theme-toggle";
 import { editorial, localizedPath } from "@/lib/editorial-content";
 export function SiteHeader() {
   const { language } = useLanguage();
@@ -80,6 +81,7 @@ export function SiteHeader() {
             </a>
           ))}
         </nav>
+        <ThemeToggle />
         <button
           ref={button}
           type="button"
@@ -121,6 +123,7 @@ export function SiteHeader() {
         aria-label={language === "en" ? "Mobile primary" : "モバイルメイン"}
       >
         {links()}
+        <ThemeToggle showLabel />
       </nav>
     </header>
   );
