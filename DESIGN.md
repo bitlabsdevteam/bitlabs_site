@@ -140,7 +140,7 @@ The site follows the visitor's device setting on first visit. The header toggle 
 
 ## Imagery
 
-Artwork lives in `public/images/ink` and is produced by `scripts/generate-artwork.py`. It is original and procedural. `cloth.webp` is transparent, so one file serves both themes. Each product has a plate named after its id, in steadily darker ink: a branching plan with one path kept, repeated work with one gate, a voice waveform, contour lines settling on a minimum, and a rack of loaded cells. Enterprise AI has no product of its own, so it uses a wide plate of one new piece keyed into an existing structure. World models use a moving field with one part hidden and predicted. New products need a new plate in the same style.
+Artwork lives in `public/images/ink` and is produced by `scripts/generate-artwork.py`. It is original and procedural. `cloth.webp` is transparent, so one file serves both themes; it is also the first frame and fallback of the 3D hero. Each product has a plate named after its id, in steadily darker ink: a branching plan with one path kept, repeated work with one gate, a voice waveform, contour lines settling on a minimum, and a rack of loaded cells. Enterprise AI has no product of its own, so it uses a wide plate of one new piece keyed into an existing structure. World models use a moving field with one part hidden and predicted. New products need a new plate in the same style.
 
 Use real photographs for people and the office. Do not use stock or AI-generated people. The showreel component is kept but not mounted until the film is re-cut with the current logo and colours.
 
@@ -164,7 +164,8 @@ No shadows on interface elements; depth comes from tone and thin rules. The only
 - **Navigation:** the inquiry action is a filled button; the current page is underlined. Language links stay visible at every width.
 - **Forms:** persistent labels, associated errors, polite announcements, and the hidden anti-spam field stay as they are.
 - **System diagram:** static HTML nodes and arrows, readable without motion.
-- **Motion:** brief colour transitions only. Reduced-motion preferences remove them.
+- **Motion:** one authored moment, the hero cloth. Everything else is a brief colour transition.
+- **Hero cloth:** a 3D scene (`hero-cloth-scene.ts`) that lines up with `cloth.webp` and fades in over it after the page has loaded. Ink climbs in rounds, one more for each cloth, then the fabric hangs in moving air and answers the pointer. It stops off screen and has a pause button. The still image remains for reduced motion, data saving, no WebGL, and slow devices, so change both together.
 
 ## Do's and Don'ts
 

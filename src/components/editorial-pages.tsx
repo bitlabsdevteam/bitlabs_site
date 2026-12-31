@@ -4,6 +4,7 @@ import { editorial, localizedPath, type Locale } from "@/lib/editorial-content";
 import { aboutContent, careerContent } from "@/lib/site-content";
 import { publishedResearch, type ResearchEntry } from "@/lib/research";
 import { SystemDiagram } from "./system-diagram";
+import { HeroCloth } from "./hero-cloth";
 import { Phrased } from "./phrased";
 import { WorkflowDemo } from "./workflow-demo";
 import { ContactForm } from "./contact-form";
@@ -123,19 +124,20 @@ export function HomePage({ locale }: { locale: Locale }) {
           </div>
         </div>
         <div className="hero-stage">
-          <Image
-            className="hero-cloth"
-            src="/images/ink/cloth.webp"
-            alt={
-              ja
-                ? "左から右へ、墨で染める回数を重ねるごとに濃くなる5枚の布"
-                : "Five hanging lengths of cloth, each dipped in ink once more than the last"
-            }
-            width={1800}
-            height={1700}
-            sizes="(max-width: 700px) 100vw, 61vw"
-            preload
-          />
+          <HeroCloth locale={locale}>
+            <Image
+              src="/images/ink/cloth.webp"
+              alt={
+                ja
+                  ? "左から右へ、墨で染める回数を重ねるごとに濃くなる5枚の布"
+                  : "Five hanging lengths of cloth, each dipped in ink once more than the last"
+              }
+              width={1800}
+              height={1700}
+              sizes="(max-width: 700px) 100vw, 61vw"
+              preload
+            />
+          </HeroCloth>
         </div>
       </section>
       <section id="capabilities" className="section">
