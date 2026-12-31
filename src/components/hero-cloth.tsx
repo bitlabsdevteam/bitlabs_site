@@ -18,7 +18,7 @@ export function HeroCloth({
   const frame = useRef<HTMLDivElement>(null);
   const scene = useRef<ClothScene | null>(null);
   const [allowed, setAllowed] = useState(false);
-  const [live, setLive] = useState(false);
+  const [started, setStarted] = useState(false);
   const [paused, setPaused] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
 
@@ -42,7 +42,7 @@ export function HeroCloth({
     const stop = () => {
       scene.current?.dispose();
       scene.current = null;
-      setLive(false);
+      setStarted(false);
       setPaused(false);
     };
     const begin = async () => {
@@ -54,7 +54,7 @@ export function HeroCloth({
           frame: frame.current,
           // Late arrivals join the finished cloth rather than restart it.
           intro: performance.now() < 5000 && window.scrollY < 200,
-          onReady: () => setLive(true),
+          onReady: () => setStarted(true),
           onGiveUp: () => setAllowed(false),
         });
       } catch {
@@ -79,6 +79,8 @@ export function HeroCloth({
     scene.current?.setPaused(!paused);
     setPaused(!paused);
   };
+  // Goes false in the same render that removes the canvas.
+  const live = allowed && started;
   const label =
     locale === "ja"
       ? paused

@@ -334,7 +334,9 @@ main:focus {
   width: 128%;
   height: 114%;
 }
-.hero-cloth :is(img, canvas) {
+/* The image fades out for the scene, but comes back at once if it stops. */
+.hero-cloth canvas,
+.hero-cloth[data-live] img {
   transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .hero-cloth:not([data-live]) canvas,

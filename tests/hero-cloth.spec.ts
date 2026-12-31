@@ -45,8 +45,20 @@ test("a device that cannot keep up gets the still image", async ({ page }) => {
   await page.goto("/");
   const cloth = page.locator(".hero-cloth");
   await expect(cloth).toHaveAttribute("data-live", "true", { timeout: 15000 });
-  await expect(cloth.locator("canvas")).toHaveCount(0, { timeout: 20000 });
-  await expect(cloth.locator("img")).toHaveCSS("opacity", "1");
+  // In the first frame without the scene, the image is already fully there.
+  const opacity = await page.evaluate(
+    () =>
+      new Promise<string>((resolve) => {
+        const check = () => {
+          const frame = document.querySelector(".hero-cloth")!;
+          if (frame.querySelector("canvas")) requestAnimationFrame(check);
+          else resolve(getComputedStyle(frame.querySelector("img")!).opacity);
+        };
+        check();
+      }),
+  );
+  expect(opacity).toBe("1");
+  await expect(cloth.locator("canvas")).toHaveCount(0);
 });
 
 test("reduced motion never downloads the 3D scene", async ({ page }) => {
