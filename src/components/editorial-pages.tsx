@@ -124,7 +124,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           </div>
         </div>
         <div className="hero-stage">
-          <HeroCloth locale={locale}>
+          <HeroCloth>
             <Image
               src="/images/ink/cloth.webp"
               alt={

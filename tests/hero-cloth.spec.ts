@@ -17,36 +17,60 @@ async function setFrameTime(page: Page, milliseconds: number) {
   }, milliseconds);
 }
 
-for (const [path, pause, play] of [
-  ["/", "Pause the cloth animation", "Play the cloth animation"],
-  ["/ja", "布の動きを止める", "布の動きを再生"],
-]) {
-  test(`${path} hero cloth moves, and the visitor can pause it`, async ({
-    page,
-  }) => {
-    await setFrameTime(page, 16);
-    await page.goto(path);
-    const cloth = page.locator(".hero-cloth");
-    await expect(cloth).toHaveAttribute("data-live", "true", {
-      timeout: 15000,
-    });
-    await page.getByRole("button", { name: pause }).click();
-    const button = page.getByRole("button", { name: play });
-    await expect(button).toBeVisible();
-    await button.click();
-    await expect(page.getByRole("button", { name: pause })).toBeVisible();
-    // The described image stays available to assistive technology.
-    await expect(cloth.getByRole("img")).toHaveAttribute("alt", /.+/);
+test("hero cloth settles within five seconds, then moves only for the visitor", async ({
+  page,
+}) => {
+  test.setTimeout(90000);
+  await setFrameTime(page, 24);
+  // Notes the page's own frame clock when the cloth starts and stops.
+  await page.addInitScript(() => {
+    const times: Record<string, number> = {};
+    (window as unknown as { cloth: typeof times }).cloth = times;
+    const watch = (now: number) => {
+      const moving =
+        document.querySelector<HTMLElement>(".hero-cloth canvas")?.dataset
+          .moving;
+      if (moving === "true") times.start ??= now;
+      if (moving === "false") times.stop ??= now;
+      if (times.stop === undefined) requestAnimationFrame(watch);
+    };
+    requestAnimationFrame(watch);
   });
-}
+  await page.goto("/");
+  const canvas = page.locator(".hero-cloth canvas");
+  await expect(canvas).toHaveAttribute("data-moving", "false", {
+    timeout: 60000,
+  });
+  const { start, stop } = await page.evaluate(
+    () =>
+      (window as unknown as { cloth: { start: number; stop: number } }).cloth,
+  );
+  expect(stop - start).toBeGreaterThan(3000);
+  expect(stop - start).toBeLessThanOrEqual(5000);
+  await expect(page.locator(".hero-stage button")).toHaveCount(0);
+  await page.evaluate(() => window.scrollBy(0, 40));
+  await expect(canvas).toHaveAttribute("data-moving", "true");
+});
 
 test("a device that cannot keep up gets the still image", async ({ page }) => {
   await setFrameTime(page, 100);
   await page.goto("/");
   const cloth = page.locator(".hero-cloth");
   await expect(cloth).toHaveAttribute("data-live", "true", { timeout: 15000 });
-  await expect(cloth.locator("canvas")).toHaveCount(0, { timeout: 20000 });
-  await expect(cloth.locator("img")).toHaveCSS("opacity", "1");
+  // In the first frame without the scene, the image is already fully there.
+  const opacity = await page.evaluate(
+    () =>
+      new Promise<string>((resolve) => {
+        const check = () => {
+          const frame = document.querySelector(".hero-cloth")!;
+          if (frame.querySelector("canvas")) requestAnimationFrame(check);
+          else resolve(getComputedStyle(frame.querySelector("img")!).opacity);
+        };
+        check();
+      }),
+  );
+  expect(opacity).toBe("1");
+  await expect(cloth.locator("canvas")).toHaveCount(0);
 });
 
 test("reduced motion never downloads the 3D scene", async ({ page }) => {
