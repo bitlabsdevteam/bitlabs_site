@@ -11,20 +11,15 @@ export function IntroVideo({ locale }: { locale: Locale }) {
     <>
       <button
         type="button"
-        className="intro-video-trigger"
+        className="text-link"
         onClick={() => {
           setOpen(true);
           dialog.current?.showModal();
         }}
       >
-        <span className="intro-video-play" aria-hidden="true">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M8 5.5v13l11-6.5z" />
-          </svg>
-        </span>
-        <span className="intro-video-text">
+        <span>
           {c.label}
-          <span className="technical intro-video-duration">{c.duration}</span>
+          <span className="intro-video-duration">{c.duration}</span>
         </span>
       </button>
       <dialog

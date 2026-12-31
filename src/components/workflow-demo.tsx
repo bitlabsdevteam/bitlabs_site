@@ -57,7 +57,7 @@ export function WorkflowDemo({ locale }: { locale: Locale }) {
           </div>
         </li>
         <li>
-          <span className="step-index">4</span>
+          <span className="step-index step-index-person">4</span>
           <div>
             <h3>{ja ? "人が判断する" : "A person decides"}</h3>
             <p>

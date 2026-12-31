@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { editorial, localizedPath, type Locale } from "@/lib/editorial-content";
 import { aboutContent, careerContent } from "@/lib/site-content";
@@ -7,7 +8,6 @@ import { WorkflowDemo } from "./workflow-demo";
 import { ContactForm } from "./contact-form";
 import { ApplicationForm } from "./application-form";
 import { IntroVideo } from "./intro-video";
-import { Showreel } from "./showreel";
 export function Arrow() {
   return (
     <svg
@@ -43,7 +43,7 @@ function Action({
 function Closing({ locale }: { locale: Locale }) {
   const c = editorial[locale];
   return (
-    <section className="closing">
+    <section className="ink-band closing">
       <h2>{c.closingTitle}</h2>
       <div>
         <p>{c.closingBody}</p>
@@ -100,9 +100,8 @@ export function HomePage({ locale }: { locale: Locale }) {
     <>
       <section id="hero" className="hero">
         <div className="hero-copy">
-          <p className="eyebrow">{c.eyebrow}</p>
           <h1>
-            <span className="hero-accent">{c.headline[0]}</span>
+            {c.headline[0]}
             <br />
             {c.headline[1]}
           </h1>
@@ -111,14 +110,59 @@ export function HomePage({ locale }: { locale: Locale }) {
             <Action locale={locale} />
             <a href="#demonstrations" className="text-link">
               {c.explore}
-              <Arrow />
             </a>
             <IntroVideo locale={locale} />
           </div>
         </div>
-        <SystemDiagram locale={locale} />
+        <div className="hero-stage">
+          <Image
+            className="hero-cloth"
+            src="/images/ink/cloth.webp"
+            alt={
+              ja
+                ? "左から右へ、墨で染める回数を重ねるごとに濃くなる5枚の布"
+                : "Five hanging lengths of cloth, each dipped in ink once more than the last"
+            }
+            width={1800}
+            height={1700}
+            sizes="(max-width: 700px) 100vw, 61vw"
+            preload
+          />
+        </div>
       </section>
-      <Showreel locale={locale} />
+      <section id="capabilities" className="section">
+        <div className="section-intro">
+          <h2>{c.productsTitle}</h2>
+          <p>{c.productsIntro}</p>
+        </div>
+        <div className="product-strip">
+          {c.products.map((p) => (
+            <Link
+              key={p.id}
+              href={`${localizedPath(locale, "/services")}#${p.id}`}
+            >
+              <Image
+                src={`/images/ink/${p.id.replace(/^p-/, "")}.webp`}
+                alt=""
+                width={720}
+                height={960}
+                sizes="(max-width: 900px) 120px, 240px"
+              />
+              <div>
+                <h3>{p.title}</h3>
+                <p>{p.body}</p>
+              </div>
+            </Link>
+          ))}
+        </div>
+        <Link
+          className="text-link section-link"
+          href={localizedPath(locale, "/services")}
+        >
+          {c.allServices}
+          <Arrow />
+        </Link>
+      </section>
       <section className="section needs-section">
         <h2>{c.needsTitle}</h2>
         <div className="needs-list">
@@ -138,30 +182,20 @@ export function HomePage({ locale }: { locale: Locale }) {
         <ResearchLink locale={locale} />
         <WorkflowDemo locale={locale} />
       </section>
-      <section id="capabilities" className="section">
+      <section className="ink-band section security-section">
         <div className="section-intro">
-          <h2>{c.productsTitle}</h2>
-          <p>{c.productsIntro}</p>
+          <h2>{c.securityTitle}</h2>
+          <p>{c.securityIntro}</p>
         </div>
-        <div className="product-strip">
-          {c.products.map((p) => (
-            <Link
-              key={p.id}
-              href={`${localizedPath(locale, "/services")}#${p.id}`}
-            >
-              <h3>{p.title}</h3>
-              <p>{p.body}</p>
-              <Arrow />
-            </Link>
+        <SystemDiagram locale={locale} />
+        <div className="security-list">
+          {c.security.map((item) => (
+            <article key={item.title}>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </article>
           ))}
         </div>
-        <Link
-          className="text-link section-link"
-          href={localizedPath(locale, "/services")}
-        >
-          {c.allServices}
-          <Arrow />
-        </Link>
       </section>
       <section className="section delivery-section">
         <h2>{c.deliveryTitle}</h2>
@@ -174,20 +208,6 @@ export function HomePage({ locale }: { locale: Locale }) {
             </li>
           ))}
         </ol>
-      </section>
-      <section className="section security-section">
-        <div>
-          <h2>{c.securityTitle}</h2>
-          <p>{c.securityIntro}</p>
-        </div>
-        <div className="security-list">
-          {c.security.map((item) => (
-            <article key={item.title}>
-              <h3>{item.title}</h3>
-              <p>{item.body}</p>
-            </article>
-          ))}
-        </div>
       </section>
       <section className="section research-company">
         <div>
