@@ -199,6 +199,7 @@ export const careerContent: Record<Language, CareerContent> = {
         summary:
           "Push our model training and fine-tuning work forward, and turn promising ideas into systems we can ship.",
         focus: [
+          "Research world models and Joint Embedding Predictive Architectures (JEPA)",
           "Pre-train and adapt LLMs and SLMs where model access, licensing, data, and compute permit",
           "Research transformer architecture, training efficiency, and evaluation",
           "Prototype ideas as PoCs and prove them before they reach production",
@@ -270,6 +271,7 @@ export const careerContent: Record<Language, CareerContent> = {
         summary:
           "モデルの学習・ファインチューニングに関する研究を前進させ、有望なアイデアを出荷できるシステムへ変える。",
         focus: [
+          "世界モデルとJEPA（Joint Embedding Predictive Architecture）の研究",
           "アクセス権、ライセンス、データ、計算資源に応じたLLM・SLMの事前学習とファインチューニング",
           "トランスフォーマー設計、学習効率、評価手法の研究",
           "アイデアをPoCとして検証し、本番投入前に効果を確認",

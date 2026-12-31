@@ -85,6 +85,8 @@ export const baseMetadata: Metadata = {
     "LLM fine-tuning",
     "SLM development",
     "enterprise AI",
+    "world models",
+    "JEPA",
     "Tokyo Japan",
   ],
 };

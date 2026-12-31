@@ -140,7 +140,7 @@ The site follows the visitor's device setting on first visit. The header toggle 
 
 ## Imagery
 
-Artwork lives in `public/images/ink` and is produced by `scripts/generate-artwork.py`. It is original and procedural. `cloth.webp` is transparent, so one file serves both themes. Each product has a plate named after its id, in steadily darker ink: a branching plan with one path kept, repeated work with one gate, a voice waveform, contour lines settling on a minimum, and a rack of loaded cells. Enterprise AI has no product of its own, so it uses a wide plate of one new piece keyed into an existing structure. New products need a new plate in the same style.
+Artwork lives in `public/images/ink` and is produced by `scripts/generate-artwork.py`. It is original and procedural. `cloth.webp` is transparent, so one file serves both themes. Each product has a plate named after its id, in steadily darker ink: a branching plan with one path kept, repeated work with one gate, a voice waveform, contour lines settling on a minimum, and a rack of loaded cells. Enterprise AI has no product of its own, so it uses a wide plate of one new piece keyed into an existing structure. World models use a moving field with one part hidden and predicted. New products need a new plate in the same style.
 
 Use real photographs for people and the office. Do not use stock or AI-generated people. The showreel component is kept but not mounted until the film is re-cut with the current logo and colours.
 

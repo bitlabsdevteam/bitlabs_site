@@ -4,6 +4,7 @@ Original, procedural work: no stock, no AI image model, no external assets.
 Run from the repository root:  python3 scripts/generate-artwork.py
 Requires numpy, scipy and pillow (not part of the site's dependencies).
 """
+import math
 from pathlib import Path
 
 import numpy as np
@@ -108,6 +109,18 @@ def fit(d,W,H): # one new piece keyed into an existing structure
                     (1,3,3,2),(7,3,3,1),(0,4,1,2),(7,4,1,2),(8,4,2,1),(1,5,2,1),(3,5,2,1),(5,5,2,1),(8,5,2,1)]: cell(i,j,w,k)
     cell(5,2,2,1,True); cell(4,3,3,2,True)
     d.rectangle([5*g+p,3*h-p-2,7*g-p,3*h+p+2],fill=255)
+def world(d,W,H): # a moving field with one part hidden, continued as a prediction
+    x0,y0,x1,y1=W*.53,H*.24,W*.86,H*.76; p=16
+    def y(k,x): return k*H/15+34*math.sin(x/W*5.2+k*.33)*math.sin(k*.21+.5)+16*math.sin(x/W*11-k*.5)
+    for k in range(-1,17):
+        for x in range(-10,W+10,4):
+            a,b=y(k,x),y(k,x+4)
+            if x0-p<x<x1+p and y0-p<a<y1+p: continue
+            d.line([x,a,x+5,b],fill=255,width=8)
+        for x in range(int(x0)+34,int(x1)-20,40):
+            a=y(k,x)
+            if y0+20<a<y1-20: d.ellipse([x-8,a-8,x+8,a+8],fill=255)
+    d.rectangle([x0,y0,x1,y1],outline=255,width=6)
 hero()
 for name, draw, depth in [
     ("autonomous-agents", agent, .42),
@@ -119,3 +132,4 @@ for name, draw, depth in [
     plate(name + ".webp", draw, depth)
 # Last, so the shared random sequence of the pieces above does not shift.
 plate("enterprise-ai.webp", fit, .74, 1200, 780)
+plate("world-models.webp", world, 1.0, 1200, 780)

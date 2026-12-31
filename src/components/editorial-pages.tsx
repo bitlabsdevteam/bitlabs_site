@@ -337,6 +337,29 @@ export function ResearchPage({ locale }: { locale: Locale }) {
   return (
     <>
       <PageHeading title={c.researchTitle} body={c.researchIntro} />
+      <section id="current-research" className="section current-research">
+        <div>
+          <h2>
+            <Phrased>{c.currentResearch.title}</Phrased>
+          </h2>
+          <p>{c.currentResearch.body}</p>
+          <p className="research-invite">{c.currentResearch.invite}</p>
+          <Link
+            className="button-primary"
+            href={`${localizedPath(locale, "/career")}#apply`}
+          >
+            {c.currentResearch.action}
+            <Arrow />
+          </Link>
+        </div>
+        <Image
+          src="/images/ink/world-models.webp"
+          alt=""
+          width={1200}
+          height={780}
+          sizes="(max-width: 700px) 100vw, 640px"
+        />
+      </section>
       <section className="section">
         <div className="section-intro">
           <h2>
@@ -582,8 +605,8 @@ export function CareerPage({ locale }: { locale: Locale }) {
         }
         body={
           ja
-            ? "東京のBitLabsでは、モデル開発、エージェント、クライアント導入に取り組むAIエンジニア、AIリサーチャー、フォワードデプロイドエンジニアを募集しています。"
-            : "BitLabs is looking for AI Engineers, AI Researchers, and Forward Deployed Engineers to work on models, agents, and client deployments in Tokyo."
+            ? "現在、世界モデルとJEPAを研究しています。東京のBitLabsでは、モデル開発、エージェント、クライアント導入に取り組むAIエンジニア、AIリサーチャー、フォワードデプロイドエンジニアを募集しています。"
+            : "We are currently researching world models and JEPA. BitLabs is looking for AI Engineers, AI Researchers, and Forward Deployed Engineers to work on models, agents, and client deployments in Tokyo."
         }
       />
       <aside className="visa-notice" role="note">
@@ -632,6 +655,11 @@ export function CareerPage({ locale }: { locale: Locale }) {
             {ja
               ? "経歴、作ったもの、研究テーマ、関心のある職種をお知らせください。履歴書の添付は任意です。"
               : "Share your background, what you have built or researched, and the role that interests you. A resume is optional."}
+          </p>
+          <p className="research-invite">
+            {ja
+              ? "世界モデルやJEPAに関心のある方は、「AIリサーチャー」を選び、履歴書・職務経歴書を添付してください。"
+              : "Interested in world models or JEPA? Choose AI Researcher and attach your CV."}
           </p>
           <a className="text-link" href="mailto:david@bitlabs.site">
             david@bitlabs.site

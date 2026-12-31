@@ -52,6 +52,7 @@ type Copy = {
   researchTitle: string;
   researchIntro: string;
   researchNote: string;
+  currentResearch: Item & { invite: string; action: string };
   tracks: Item[];
   aboutTitle: string;
   aboutIntro: string;
@@ -168,7 +169,13 @@ export const editorial: Record<Locale, Copy> = {
     ],
     researchTitle: "Research that informs engineering decisions.",
     researchIntro:
-      "We study smaller models, model adaptation, agent design, and reliability.",
+      "We are currently researching world models and JEPA, alongside smaller models, model adaptation, agent design, and reliability.",
+    currentResearch: {
+      title: "Now researching: world models and JEPA",
+      body: "A world model learns how an environment behaves, so a system can predict what may happen before it acts. We are studying Joint Embedding Predictive Architectures (JEPA), which learn by predicting a compact representation of what is missing instead of reconstructing every detail.",
+      invite: "Interested in working on this with us? Please send your CV.",
+      action: "Send your CV",
+    },
     researchNote: "These are areas of investigation, not published results.",
     tracks: [
       {
@@ -469,7 +476,14 @@ export const editorial: Record<Locale, Copy> = {
     ],
     researchTitle: "実装の判断につながる研究。",
     researchIntro:
-      "小型モデル、ファインチューニング、エージェント設計、信頼性を研究しています。",
+      "現在、世界モデルとJEPAを研究しています。あわせて、小型モデル、ファインチューニング、エージェント設計、信頼性にも取り組んでいます。",
+    currentResearch: {
+      title: "現在の研究：世界モデルとJEPA",
+      body: "世界モデルは、環境の変化のしかたを学び、行動する前に何が起こりうるかを予測するためのモデルです。私たちは、欠けた情報を細部まで復元するのではなく、その要点となる表現を予測して学習するJEPA（Joint Embedding Predictive Architecture）を研究しています。",
+      invite:
+        "この研究に関心のある方は、ぜひ履歴書・職務経歴書をお送りください。",
+      action: "履歴書を送る",
+    },
     researchNote: "研究の方向性の紹介であり、公表済みの成果ではありません。",
     tracks: [
       {

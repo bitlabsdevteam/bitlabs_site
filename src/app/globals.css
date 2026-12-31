@@ -860,6 +860,25 @@ dd {
 .technical-columns dt {
   margin-top: 16px;
 }
+.current-research {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 40px 80px;
+  align-items: center;
+}
+.current-research img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.current-research h2 {
+  margin-bottom: 20px;
+}
+.research-invite {
+  margin-block: 16px 24px;
+  font-weight: 500;
+  color: var(--ink);
+}
 .research-tracks {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1272,6 +1291,7 @@ html[lang="ja"] .desktop-nav {
   .section-intro,
   .needs-section,
   .research-company,
+  .current-research,
   .closing,
   .service-detail,
   .mission-section,
